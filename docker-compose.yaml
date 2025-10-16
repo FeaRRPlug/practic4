@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: yourname/test-analytics-flask:latest
+    container_name: test-analytics
+    environment:
+      - APP_MODE=web
+      - APP_DATA_DIR=/app/data
+      - SECRET_KEY=${SECRET_KEY}
+      - TEACHER_CODE=${TEACHER_CODE}
+      - ADMIN_CODE=${ADMIN_CODE}
+      - FLASK_APP=flask_test_analytics_app.py
+      - FLASK_ENV=production
+    ports:
+      - "5000:5000"
+    volumes:
+      - test_analytics_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  test_analytics_data:
+    driver: local

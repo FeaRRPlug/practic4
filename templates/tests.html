@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title mb-3">Все тесты</h2>
+<div class="row g-3">
+  {% for t in tests %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card h-100 p-3">
+        <h5 class="mb-1">{{ t.title }}</h5>
+        <p class="text-muted small mb-2">{{ t.description }}</p>
+        <div class="d-flex justify-content-between text-muted small">
+          <span>Лимит: {{ t.time_limit_min }} мин</span>
+          <span>Порог: {{ t.pass_threshold }}%</span>
+        </div>
+        <a class="btn btn-primary mt-3" href="{{ url_for('test_overview', test_id=t.id) }}">Открыть</a>
+      </div>
+    </div>
+  {% else %}
+    <div class="text-muted">Тестов пока нет.</div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title mb-3">Отчёт по тесту: {{ test.title }}</h2>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card p-3">
+      <h5>Сводка</h5>
+      <div class="row text-center mt-2">
+        <div class="col"><div class="metric"><div class="metric-label">Попыток</div><div class="metric-value">{{ total_attempts }}</div></div></div>
+        <div class="col"><div class="metric"><div class="metric-label">Средний %</div><div class="metric-value">{{ avg_pct }}</div></div></div>
+        <div class="col"><div class="metric"><div class="metric-label">Процент зачёта</div><div class="metric-value">{{ pass_rate }}%</div></div></div>
+      </div>
+    </div>
+    <div class="card p-3 mt-3">
+      <h5>Распределение результатов</h5>
+      <canvas id="hist"></canvas>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card p-3">
+      <h5>Сложные вопросы</h5>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th>#</th><th>Вопрос</th><th>Ошибок</th><th>Ответов</th></tr></thead>
+          <tbody>
+            {% for h in hardest %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ h.text }}</td>
+                <td>{{ h.wrongs }}</td>
+                <td>{{ h.total_ans }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="4" class="text-muted">Недостаточно данных</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ctx = document.getElementById('hist').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: {{ hist.labels|tojson }},
+      datasets: [{label: 'Попыток', data: {{ hist.counts|tojson }} }]
+    },
+    options: {plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, ticks:{precision:0}}}}
+  });
+</script>
+{% endblock %}

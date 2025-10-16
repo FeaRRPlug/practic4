@@ -1,0 +1,29 @@
+
+:root{
+  --bg:#f7f9fc;
+  --fg:#1f2937;
+  --muted:#6b7280;
+  --brand:#4f46e5;      /* indigo */
+  --brand-2:#38bdf8;    /* sky */
+  --card:#ffffff;
+  --accent:#eef2ff;
+}
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{background:var(--bg); color:var(--fg);}
+.navbar{box-shadow:0 2px 12px rgba(15,23,42,.06);}
+.brand-badge{
+  display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.2px
+}
+.brand-badge img{height:26px;width:26px}
+.btn-primary{background:var(--brand);border-color:var(--brand)}
+.btn-outline-primary{color:var(--brand);border-color:var(--brand)}
+.btn-outline-primary:hover{background:var(--brand);color:#fff}
+.card{border:0;border-radius:14px;box-shadow:0 6px 20px rgba(15,23,42,.07);}
+.section-title{font-weight:700}
+.list-group-item{border:0;border-bottom:1px solid #eef2f7;}
+.badge-role{background:var(--accent);color:#3730a3}
+.link-muted{color:var(--muted);text-decoration:none}
+.link-muted:hover{color:var(--fg);}
+.footer{color:var(--muted)}
+.form-control, .form-select{border-radius:10px}

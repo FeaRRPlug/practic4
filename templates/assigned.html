@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title mb-3">Назначенные мне тесты</h2>
+<div class="list-group">
+{% for row in items %}
+  <div class="list-group-item d-flex justify-content-between align-items-center">
+    <div>
+      <div class="fw-semibold">{{ row.test.title }}</div>
+      <div class="text-muted small">{{ row.window_text }} · Осталось попыток: {{ row.left_str }}</div>
+    </div>
+    <div>
+      {% if row.can_start %}
+        <a class="btn btn-primary" href="{{ url_for('test_overview', test_id=row.test.id) }}">Открыть</a>
+      {% else %}
+        <span class="badge text-bg-secondary">Недоступно</span>
+      {% endif %}
+    </div>
+  </div>
+{% else %}
+  <div class="text-muted">Назначений нет.</div>
+{% endfor %}
+</div>
+{% endblock %}

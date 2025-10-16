@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title mb-3">Группы</h2>
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card p-3">
+      <h5>Создать группу</h5>
+      <form method="post">
+        <input class="form-control mb-2" type="text" name="name" placeholder="Название группы" required>
+        <button class="btn btn-primary">Создать</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card p-3">
+      <h5>Список</h5>
+      <ul class="list-group">
+        {% for g in groups %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>{{ g.name }}</span>
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('group_detail', gid=g.id) }}">Открыть</a>
+          </li>
+        {% else %}
+          <div class="text-muted">Нет групп.</div>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

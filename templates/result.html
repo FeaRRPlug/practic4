@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card p-4">
+      <h3>Итоги попытки по тесту «{{ attempt.test.title }}»</h3>
+      <div class="row g-3 mt-1">
+        <div class="col-md-3"><div class="metric"><div class="metric-label">Баллы</div><div class="metric-value">{{ attempt.score }} / {{ attempt.total }}</div></div></div>
+        <div class="col-md-3"><div class="metric"><div class="metric-label">Процент</div><div class="metric-value">{{ attempt.percentage }}%</div></div></div>
+        <div class="col-md-3"><div class="metric"><div class="metric-label">Статус</div><div class="metric-value">{{ 'Зачёт' if attempt.passed else 'Незачёт' }}</div></div></div>
+        <div class="col-md-3"><div class="metric"><div class="metric-label">Оценка</div><div class="metric-value">{{ grade(attempt.percentage) }}</div></div></div>
+      </div>
+
+      {% if pending %}
+        <div class="alert alert-warning mt-3">
+          Есть ответы, ожидающие ручной проверки ({{ pending }}). Итоговый процент обновится после оценки.
+        </div>
+      {% endif %}
+
+      <div class="mt-3 d-flex flex-wrap gap-2">
+        <a class="btn btn-outline-primary" href="{{ url_for('export_attempt_csv', attempt_id=attempt.id) }}">Экспорт CSV</a>
+        <a class="btn btn-outline-secondary" href="{{ url_for('tests') }}">К списку тестов</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

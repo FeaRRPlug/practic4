@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title mb-3">Пользователи</h2>
+<div class="table-responsive">
+  <table class="table align-middle">
+    <thead><tr><th>ID</th><th>Имя</th><th>Email</th><th>Роль</th><th>Попыток</th><th></th></tr></thead>
+    <tbody>
+      {% for u, cnt in users %}
+        <tr>
+          <td>{{ u.id }}</td>
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.role }}</td>
+          <td>{{ cnt }}</td>
+          <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin_user_attempts', user_id=u.id) }}">Открыть</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

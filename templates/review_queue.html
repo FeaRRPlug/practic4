@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title mb-3">Ожидают проверки (открытые вопросы)</h2>
+<div class="list-group">
+  {% for a in attempts %}
+    <a class="list-group-item list-group-item-action d-flex justify-content-between" href="{{ url_for('review_attempt', attempt_id=a.id) }}">
+      <div>
+        <div class="fw-semibold">{{ a.test.title }}</div>
+        <div class="text-muted small">Пользователь: {{ a.user.email }} · Начато: {{ a.started_at }}</div>
+      </div>
+      <span class="badge text-bg-warning">Проверить</span>
+    </a>
+  {% else %}
+    <div class="text-muted">Очередь пуста.</div>
+  {% endfor %}
+</div>
+{% endblock %}
